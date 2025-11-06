@@ -17,7 +17,7 @@ license = "Apache-2.0"
 # codegen-units = 1
 
 opt-level = 0       # No optimizations (fastest compile time)
-debug = false       # No debug symbols (faster linking)
+debug = true        # No debug symbols (faster linking)
 lto = "off"         # Disable link-time optimizations (faster linking)
 codegen-units = 256 # Compile many code units in parallel (faster builds)
 incremental = true  # Enable incremental compilation (reuses previous builds)

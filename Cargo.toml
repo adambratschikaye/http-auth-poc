@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
 
-members = ["examples/todo-app/src/backend", "packages/ic-http-auth", "packages/local-replica"]
+members = ["packages/ic-http-auth", "packages/ic-http-auth-wasm", "packages/local-replica"]
 
 [workspace.package]
 version = "0.0.0"

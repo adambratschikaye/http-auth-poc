@@ -97,13 +97,13 @@ pub fn validate_http_signature_headers(
     })
 }
 
-struct HttpSignatureValidationInput {
+pub struct HttpSignatureValidationInput {
     /// The [SignatureKeyHeader] parsed from the `Signature-Key` header.
-    signature_key_header: SignatureKeyHeader,
+    pub signature_key_header: SignatureKeyHeader,
     /// The signature parsed from the `Signature` header.
-    signature: Vec<u8>,
+    pub signature: Vec<u8>,
     /// The payload parsed from the `Signature-Input` header.
-    payload: Vec<u8>,
+    pub payload: Vec<u8>,
 }
 
 impl TryFrom<&HttpRequest<'_>> for HttpSignatureValidationInput {
@@ -126,7 +126,7 @@ impl TryFrom<&HttpRequest<'_>> for HttpSignatureValidationInput {
 
 impl HttpSignatureValidationInput {
     /// Returns the signature's public key parsed from the `Signature-Key` header value, as bytes.
-    fn signature_pub_key(&self) -> &[u8] {
+    pub fn signature_pub_key(&self) -> &[u8] {
         self.signature_key_header.pub_key.as_slice()
     }
 
@@ -180,7 +180,7 @@ fn calculate_http_sig(
     Ok(calculated_http_sig.as_bytes().to_vec())
 }
 
-fn verify_sig(payload: &[u8], sig: &[u8], public_key: &[u8]) -> HttpAuthResult {
+pub fn verify_sig(payload: &[u8], sig: &[u8], public_key: &[u8]) -> HttpAuthResult {
     let sig = Signature::from_slice(sig).map_err(|_| HttpAuthError::MalformedEcdsaSignature)?;
 
     let public_key = PublicKey::from_public_key_der(public_key)

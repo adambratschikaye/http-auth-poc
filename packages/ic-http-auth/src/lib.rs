@@ -1,7 +1,7 @@
 mod base64;
 mod delegation;
 mod error;
-mod http_signature;
+pub mod http_signature;
 mod parse_utils;
 mod root_key;
 
